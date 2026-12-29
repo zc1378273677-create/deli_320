@@ -1,5 +1,7 @@
 # 标签工坊 · 得力 DL-320
 
+**[下载 v3 完整版 ZIP](https://github.com/zc1378273677-create/deli_320/releases/download/v3/DL-320-LabelStudio-80x60-v3.zip)** · [发布说明与校验文件](https://github.com/zc1378273677-create/deli_320/releases/tag/v3)
+
 离线标签编辑器，面向半导体实验室。支持中文排版、二维码、Code 128、图片和表单联动。**当前版本固定为 80 × 60 mm、203 DPI（8 点/mm）**。含 13 套内置模板和 2 份可编辑的 JSON 示例。
 
 [快速开始](#快速开始) · [复制 AI 模板指令](#用-ai-生成模板) · [适配其他打印机](#适配其他打印机) · [实验室模板预览](实验室模板预览.png)

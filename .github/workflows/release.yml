@@ -1,0 +1,44 @@
+name: Publish Label Studio v3
+
+on:
+  push:
+    tags: ['v3']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PACKAGE: DL-320-LabelStudio-80x60-v3.zip
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Package the tagged files and test the extracted application
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --prefix=DL-320-LabelStudio/ -o "$PACKAGE" HEAD -- \
+            README.md index.html print_helper.py test_print_helper.py \
+            start-linux.sh start-windows.bat create-shortcut-linux.sh create-shortcut-windows.bat \
+            icons docs templates/01-probe-card.json templates/02-dicing.json \
+            界面预览.png 实验室模板预览.png 药品标签预览.png
+          sha256sum "$PACKAGE" > "$PACKAGE.sha256"
+          unzip -q "$PACKAGE" -d "$RUNNER_TEMP/test-package"
+          cd "$RUNNER_TEMP/test-package/DL-320-LabelStudio"
+          test -x start-linux.sh
+          test -s index.html
+          python3 -B -m unittest -v
+
+      - name: Publish the release and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v3 "$PACKAGE" "$PACKAGE.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title '标签工坊 v3 · 得力 DL-320（80 × 60 mm）' \
+            --notes-file docs/releases/v3.md
