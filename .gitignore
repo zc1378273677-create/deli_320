@@ -1,0 +1,20 @@
+# Local packages, generated print jobs, caches and credentials
+*.zip
+*.tspl
+*.prn
+*.pdf
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Exported labels can include lab data. Only the two example templates are shared by default.
+/*.json
+/templates/*
+!/templates/01-probe-card.json
+!/templates/02-dicing.json

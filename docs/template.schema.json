@@ -1,0 +1,42 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Label Studio DL-320 · AI 模板 v1 · 80 × 60 mm",
+  "type":"object", "additionalProperties":false,
+  "required":["version","name","w","h","items"],
+  "properties":{
+    "version":{"const":1},"name":{"type":"string","minLength":1,"maxLength":48,"pattern":"\\S"},
+    "w":{"const":80},"h":{"const":60},
+    "gap":{"type":"number","minimum":0,"maximum":10,"multipleOf":0.1,"default":2},
+    "reverse":{"type":"boolean","default":false},
+    "items":{"type":"array","minItems":1,"maxItems":150,"items":{"$ref":"#/$defs/item"}}
+  },
+  "$defs":{
+    "item":{
+      "type":"object", "required":["type","x","y","w","h"], "unevaluatedProperties":false,
+      "properties":{
+        "x":{"type":"number","minimum":0,"maximum":79.8}, "y":{"type":"number","minimum":0,"maximum":59.8},
+        "w":{"type":"number","minimum":0.2,"maximum":80},"h":{"type":"number","minimum":0.2,"maximum":60}
+      },
+      "oneOf":[
+        {"properties":{"type":{"const":"line"}}},
+        {"properties":{"type":{"enum":["circle","rect"]},"stroke":{"type":"number","minimum":0.1,"maximum":10},"fill":{"type":"boolean"}}},
+        {
+          "properties":{
+            "type":{"const":"text"}, "text":{"type":"string","maxLength":1000},
+            "size":{"type":"number","minimum":0.5,"maximum":100},"font":{"enum":["黑体","宋体","等宽","Arial"]},
+            "bold":{"type":"boolean"},"align":{"enum":["left","center","right"]},
+            "lab":{"type":"object","additionalProperties":false,"required":["label"],
+              "properties":{"label":{"type":"string","pattern":"\\S"},"hint":{"type":"string"},"primary":{"type":"boolean"}}}
+          },
+          "anyOf":[{"required":["text"]},{"required":["lab"]}]
+        },
+        {
+          "properties":{"type":{"enum":["qr","bar"]},"text":{"type":"string","minLength":1,"maxLength":1000},"labCode":{"const":true}},
+          "oneOf":[{"required":["text"]},{"required":["labCode"]}],
+          "if":{"properties":{"type":{"const":"bar"}}},
+          "then":{"properties":{"caption":{"type":"boolean"},"text":{"pattern":"^[ -~]+$"}}}
+        }
+      ]
+    }
+  }
+}

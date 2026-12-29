@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "探针卡档案",
+  "w": 80, "h": 60, "gap": 2,
+  "items": [
+    {"type":"text", "x":4, "y":3, "w":38, "h":8, "text":"探针卡档案", "size":5.5, "bold":true},
+    {"type":"text", "x":43, "y":3, "w":33, "h":8, "text":"PROBE CARD", "size":3.7, "font":"Arial", "align":"right", "bold":true},
+    {"type":"line", "x":4, "y":12.5, "w":72, "h":0.5},
+    {"type":"text", "x":4, "y":15, "w":39, "h":5, "text":"卡号   /   CARD ID", "size":3},
+    {"type":"text", "x":4, "y":20, "w":40, "h":9, "size":6, "bold":true, "lab":{"label":"探针卡编号", "hint":"PC-001", "primary":true}},
+    {"type":"qr", "x":47, "y":14, "w":29, "h":29, "labCode":true},
+    {"type":"text", "x":4, "y":30, "w":13, "h":5.5, "text":"项目", "size":3.4},
+    {"type":"text", "x":17, "y":30, "w":27, "h":5.5, "size":3.4, "bold":true, "lab":{"label":"项目", "hint":"项目代号"}},
+    {"type":"text", "x":4, "y":37, "w":13, "h":5.5, "text":"针数", "size":3.4},
+    {"type":"text", "x":17, "y":37, "w":27, "h":5.5, "size":3.4, "bold":true, "lab":{"label":"针数", "hint":"按实填写"}},
+    {"type":"line", "x":4, "y":44, "w":72, "h":0.2},
+    {"type":"text", "x":4, "y":47, "w":15, "h":8, "text":"存放位置", "size":3.3},
+    {"type":"text", "x":21, "y":47, "w":19, "h":8, "size":3.4, "bold":true, "lab":{"label":"存放位置", "hint":"柜号 / 层位"}},
+    {"type":"text", "x":42, "y":47, "w":15, "h":8, "text":"检查日期", "size":3.3},
+    {"type":"text", "x":58, "y":47, "w":18, "h":8, "size":3.1, "bold":true, "lab":{"label":"检查日期", "hint":"YYYY-MM-DD"}}
+  ]
+}

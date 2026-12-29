@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "切割样片登记",
+  "w": 80,
+  "h": 60,
+  "gap": 2,
+  "items": [
+    {"type":"text", "x":4, "y":2.5, "w":38, "h":8, "size":5.3, "bold":true, "text":"切割样片登记"},
+    {"type":"text", "x":43, "y":2.5, "w":33, "h":8, "size":3.5, "font":"Arial", "bold":true, "align":"right", "text":"DICED SAMPLES"},
+    {"type":"line", "x":4, "y":11.8, "w":72, "h":0.5},
+
+    {"type":"text", "x":4, "y":13.5, "w":41, "h":5, "size":2.9, "text":"样品编号   /   SAMPLE ID"},
+    {"type":"text", "x":4, "y":18.5, "w":41, "h":9, "size":6, "bold":true, "lab":{"label":"样品编号", "hint":"DS-001", "primary":true}},
+    {"type":"qr", "x":47, "y":13, "w":29, "h":29, "labCode":true},
+    {"type":"text", "x":4, "y":28.5, "w":15, "h":6, "size":3.3, "text":"来源晶圆"},
+    {"type":"text", "x":20, "y":28.5, "w":25, "h":6, "size":3.6, "bold":true, "lab":{"label":"来源晶圆", "hint":"WF-001"}},
+    {"type":"text", "x":4, "y":35.5, "w":15, "h":6, "size":3.3, "text":"芯片坐标"},
+    {"type":"text", "x":20, "y":35.5, "w":25, "h":6, "size":3.6, "bold":true, "lab":{"label":"芯片坐标", "hint":"X03 Y08"}},
+
+    {"type":"line", "x":4, "y":43, "w":72, "h":0.3},
+    {"type":"text", "x":4, "y":44.5, "w":25, "h":5, "size":3, "text":"切割日期"},
+    {"type":"text", "x":4, "y":50, "w":25, "h":6.5, "size":3.6, "bold":true, "lab":{"label":"切割日期", "hint":"YYYY-MM-DD"}},
+    {"type":"line", "x":31, "y":45, "w":0.2, "h":11},
+    {"type":"text", "x":34, "y":44.5, "w":15, "h":5, "size":3, "text":"负责人"},
+    {"type":"text", "x":34, "y":50, "w":15, "h":6.5, "size":3.6, "bold":true, "lab":{"label":"负责人", "hint":"姓名"}},
+    {"type":"line", "x":51, "y":45, "w":0.2, "h":11},
+    {"type":"text", "x":54, "y":44.5, "w":22, "h":5, "size":3, "text":"存放位置"},
+    {"type":"text", "x":54, "y":50, "w":22, "h":6.5, "size":3.6, "bold":true, "lab":{"label":"存放位置", "hint":"柜号 / 盒位"}}
+  ]
+}
